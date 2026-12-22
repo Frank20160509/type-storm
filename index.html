@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2ead8">
+  <meta name="description" content="指尖风暴 TYPE STORM：一款让单词从天而降的打字小游戏。躲开危险线，打出连击，刷新你的手速纪录。">
+  <title>指尖风暴 · TYPE STORM</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111a2e'/%3E%3Cpath d='M17 19h30v9H36v24H28V28H17z' fill='%23ffd044'/%3E%3Ccircle cx='47' cy='46' r='7' fill='%23ff5c3e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#startBtn">跳到开始按钮</a>
+  <div class="page-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" id="brandHome" href="#" aria-label="指尖风暴首页">
+      <span class="brand-mark" aria-hidden="true">T<span>↓</span></span>
+      <span class="brand-copy">
+        <strong>TYPE STORM</strong>
+        <span>指尖风暴 · 打字俱乐部</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <span class="header-hint" id="headerHint">ENTER 开始</span>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="切换游戏音效">
+        <span class="sound-glyph" aria-hidden="true">♪</span>
+        <span id="soundLabel">声音 开</span>
+      </button>
+      <button class="pause-top" id="pauseBtn" type="button" hidden>
+        <span aria-hidden="true">Ⅱ</span>
+        <span>暂停</span>
+        <kbd>Esc</kbd>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ───────────────────────── 首页 ───────────────────────── -->
+    <section class="view home-view" id="homeView" aria-labelledby="homeTitle">
+      <div class="home-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-mark" aria-hidden="true">✦</span>
+            <span>单手就能玩的打字小游戏</span>
+            <span class="eyebrow-en" aria-hidden="true">NO. 01</span>
+          </div>
+
+          <h1 id="homeTitle">
+            <span class="title-line">指尖</span>
+            <span class="title-line title-accent">风暴<span class="title-dot">。</span></span>
+            <span class="title-en" aria-hidden="true">TYPE STORM</span>
+          </h1>
+
+          <p class="hero-lede">单词会从天而降，也会排着队出现。<br>用键盘把它们全部击落。</p>
+
+          <div class="mode-picker" role="radiogroup" aria-label="选择游戏模式">
+            <button class="mode-option is-selected" type="button" role="radio" aria-checked="true" data-mode="survival">
+              <span class="mode-icon" aria-hidden="true">∞</span>
+              <span class="mode-copy">
+                <span class="mode-name">生存模式 <em>经典</em></span>
+                <span class="mode-desc">3 条命 · 越打越快</span>
+              </span>
+              <span class="mode-tick" aria-hidden="true">✓</span>
+            </button>
+            <button class="mode-option" type="button" role="radio" aria-checked="false" data-mode="timed">
+              <span class="mode-icon" aria-hidden="true">60″</span>
+              <span class="mode-copy">
+                <span class="mode-name">60 秒冲刺 <em>速战</em></span>
+                <span class="mode-desc">限时冲分 · 漏词不掉命</span>
+              </span>
+              <span class="mode-tick" aria-hidden="true">✓</span>
+            </button>
+            <button class="mode-option" type="button" role="radio" aria-checked="false" data-mode="flow">
+              <span class="mode-icon" aria-hidden="true">1→</span>
+              <span class="mode-copy">
+                <span class="mode-name">连打模式 <em>逐词</em></span>
+                <span class="mode-desc">20 词 · 逐个击破</span>
+              </span>
+              <span class="mode-tick" aria-hidden="true">✓</span>
+            </button>
+          </div>
+
+          <div class="difficulty-row">
+            <span class="difficulty-label" id="difficultyLabel">节奏</span>
+            <div class="difficulty-picker" role="radiogroup" aria-labelledby="difficultyLabel">
+              <button class="difficulty-option" type="button" role="radio" aria-checked="false" data-difficulty="relaxed">悠闲</button>
+              <button class="difficulty-option is-selected" type="button" role="radio" aria-checked="true" data-difficulty="standard">标准</button>
+              <button class="difficulty-option" type="button" role="radio" aria-checked="false" data-difficulty="expert">极速</button>
+            </div>
+            <span class="difficulty-desc" id="difficultyDesc" aria-live="polite">标准节奏，推荐首选</span>
+          </div>
+
+          <div class="grade-row">
+            <span class="grade-label" id="gradeLabel">单词年级</span>
+            <div class="grade-picker" role="radiogroup" aria-labelledby="gradeLabel">
+              <button class="grade-option" type="button" role="radio" aria-checked="false" aria-label="一年级" title="一年级 · 28 词" data-grade="1">1</button>
+              <button class="grade-option" type="button" role="radio" aria-checked="false" aria-label="二年级" title="二年级 · 40 词" data-grade="2">2</button>
+              <button class="grade-option is-selected" type="button" role="radio" aria-checked="true" aria-label="三年级" title="三年级 · 50 词" data-grade="3">3</button>
+              <button class="grade-option" type="button" role="radio" aria-checked="false" aria-label="四年级" title="四年级 · 46 词" data-grade="4">4</button>
+              <button class="grade-option" type="button" role="radio" aria-checked="false" aria-label="五年级" title="五年级 · 48 词" data-grade="5">5</button>
+              <button class="grade-option" type="button" role="radio" aria-checked="false" aria-label="六年级" title="六年级 · 54 词" data-grade="6">6</button>
+            </div>
+            <span class="grade-desc" id="gradeDesc" aria-live="polite">5–6 个字母 · 常见词汇</span>
+          </div>
+
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-start" id="startBtn" type="button">
+              <span class="btn-label" id="startLabel">开始生存挑战</span>
+              <kbd>Enter</kbd>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="personal-best" id="homeBest" aria-live="polite"></div>
+          </div>
+
+          <section class="pet-strip" id="petStrip" aria-label="电子宠物墨墨">
+            <button class="pet-portrait" id="petPortrait" type="button" aria-label="摸摸墨墨">
+              <span class="pet-sprite" data-pet-sprite data-pet-stage="1" aria-hidden="true"></span>
+            </button>
+            <div class="pet-info">
+              <div class="pet-info-top">
+                <span class="pet-owner-label">我的伙伴</span>
+                <strong class="pet-stage-name" id="petStageName">小墨团</strong>
+                <span class="pet-level-pill" id="petLevel">Lv.1</span>
+                <span class="pet-snacks" title="星糖：击落单词即可获得"><span aria-hidden="true">✦</span> <strong id="petSnacks">3</strong> 星糖</span>
+              </div>
+              <div class="pet-meters">
+                <div class="pet-meter pet-meter-xp">
+                  <span class="pet-meter-label">默契</span>
+                  <div class="pet-meter-track" id="petXpTrack" role="progressbar" aria-label="默契值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="petXpFill"></i></div>
+                  <span class="pet-meter-num" id="petXpText">0 / 60</span>
+                </div>
+                <div class="pet-meter">
+                  <span class="pet-meter-label">饱食</span>
+                  <div class="pet-meter-track" id="petFullTrack" role="progressbar" aria-label="饱食度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><i id="petFullFill"></i></div>
+                </div>
+                <div class="pet-meter">
+                  <span class="pet-meter-label">心情</span>
+                  <div class="pet-meter-track" id="petHappyTrack" role="progressbar" aria-label="心情值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><i id="petHappyFill"></i></div>
+                </div>
+              </div>
+              <p class="pet-say" id="petSpeech" aria-live="polite">看到单词直接敲，剩下的交给我！</p>
+            </div>
+            <div class="pet-care">
+              <button class="pet-care-btn pet-feed-btn" id="petFeedBtn" type="button" title="消耗 3 颗星糖，恢复饱食和心情">喂星糖 <span class="pet-price">✦3</span></button>
+              <button class="pet-care-btn pet-pat-btn" id="petPatBtn" type="button" title="摸摸墨墨，提升心情">摸摸头</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="hero-art" aria-label="游戏画面预览">
+          <div class="art-topline">
+            <span>TYPE STORM / NO. 01</span>
+            <span class="art-status"><i aria-hidden="true"></i> READY TO DROP</span>
+          </div>
+
+          <div class="art-letters" aria-hidden="true">
+            <span>T</span><span>Y</span><span>P</span><span>E</span>
+          </div>
+          <div class="art-orbit" aria-hidden="true"></div>
+          <div class="art-sun" aria-hidden="true"></div>
+
+          <div class="art-word art-word-1" aria-hidden="true">
+            <span class="art-word-main">planet</span><span class="art-word-cn">行星</span>
+          </div>
+          <div class="art-word art-word-2" aria-hidden="true">
+            <span class="art-word-main">pixel</span><span class="art-word-cn">像素</span>
+          </div>
+          <div class="art-word art-word-3" aria-hidden="true">
+            <span class="art-word-main"><b>rhy</b><i class="art-inline-caret"></i><span>thm</span></span>
+            <span class="art-word-cn">节奏</span>
+          </div>
+          <div class="art-word art-word-4" aria-hidden="true">
+            <span class="art-word-main">focus</span><span class="art-word-cn">专注</span>
+          </div>
+
+          <div class="art-badge" aria-hidden="true">
+            <span>READY</span><span>SET</span><strong>TYPE!</strong>
+          </div>
+
+          <span class="pet-sprite art-pet" data-pet-sprite data-pet-stage="1" aria-hidden="true"></span>
+
+          <div class="art-dock" aria-hidden="true">
+            <div class="art-dock-head">
+              <span class="mini-live"><i></i> LIVE</span>
+              <span>02 / 04</span>
+            </div>
+            <div class="art-dock-line">
+              <span class="art-typed">rhy</span><i class="art-caret"></i><span class="art-remain">thm</span>
+            </div>
+            <div class="art-dock-meta"><span>节奏</span><span>COMBO ×3</span></div>
+          </div>
+
+          <p class="art-quote">“ Each word is a tiny victory. ”</p>
+        </aside>
+      </div>
+
+      <footer class="home-footer">
+        <span>NO LOGIN · NO DOWNLOAD · JUST TYPE</span>
+        <span>本地记录 · 打开即玩</span>
+      </footer>
+    </section>
+
+    <!-- ───────────────────────── 游戏 ───────────────────────── -->
+    <section class="view game-view" id="gameView" aria-label="单词击落游戏" hidden>
+      <div class="game-grid">
+        <aside class="dash" aria-label="本局数据">
+          <div class="dash-head">
+            <span><i class="live-dot" aria-hidden="true"></i>本局得分</span>
+            <span class="dash-mode" id="dashMode">生存 · 标准 · 三年级</span>
+          </div>
+          <div class="score" id="scoreDisp">0</div>
+
+          <div class="combo-card">
+            <div class="combo-top">
+              <div class="combo-count">
+                <span class="mini-label">COMBO 连击</span>
+                <strong id="comboDisp">0</strong>
+              </div>
+              <div class="mult-box">
+                <span>当前倍率</span>
+                <strong id="multDisp">×1</strong>
+              </div>
+            </div>
+            <div class="combo-meter" aria-hidden="true"><i id="comboFill"></i></div>
+            <p id="multCaption">再连击 5 次 → ×2</p>
+          </div>
+
+          <dl class="stat-grid">
+            <div><dt>手速</dt><dd><span id="wpmDisp">0</span><small>WPM</small></dd></div>
+            <div><dt>准确率</dt><dd><span id="accDisp">100</span><small>%</small></dd></div>
+            <div><dt>已击落</dt><dd><span id="clearedDisp">0</span><small>词</small></dd></div>
+            <div><dt id="levelStatLabel">当前等级</dt><dd><span id="levelDisp">01</span><small id="levelStatUnit">/ 08</small></dd></div>
+          </dl>
+
+          <div class="ladder">
+            <div class="ladder-title">倍率阶梯</div>
+            <div class="ladder-chips" aria-hidden="true">
+              <span data-mult="1">×1</span>
+              <span data-mult="2">×2</span>
+              <span data-mult="3">×3</span>
+              <span data-mult="4">×4</span>
+              <span data-mult="5">×5</span>
+            </div>
+          </div>
+
+          <div class="dash-note">
+            <span class="dash-note-title">HOW TO PLAY / 玩法</span>
+            <ul>
+              <li id="dashNoteOne">直接敲字母，打完自动击落</li>
+              <li id="dashNoteTwo">首字母相同时，先锁定最低的单词</li>
+              <li id="dashNoteThree">打错或漏词，连击会归零</li>
+            </ul>
+          </div>
+
+          <div class="dash-best">
+            <span class="mini-label">个人最佳 · <span id="dashBestMode">生存 · 标准 · 三年级</span></span>
+            <div>
+              <strong id="dashBestScore">—</strong>
+              <span id="dashBestWpm"></span>
+            </div>
+          </div>
+
+          <p class="dash-tip"><kbd>Esc</kbd><span>随时暂停，手感不会跑掉</span></p>
+        </aside>
+
+        <div class="arena" id="arena">
+          <div class="arena-top">
+            <div class="arena-id">
+              <span class="mode-badge" id="modeBadge">生存模式 · 标准 · 三年级</span>
+              <span class="arena-title" id="arenaTitle">DROP ZONE / 01</span>
+            </div>
+            <div class="arena-status">
+              <div class="lives" id="livesWrap">
+                <span class="status-label">生命</span>
+                <div class="hearts" id="hearts" aria-label="剩余 3 条命"><span>♥</span><span>♥</span><span>♥</span></div>
+              </div>
+              <div class="timer" id="timeWrap" hidden>
+                <span class="status-label">剩余时间</span>
+                <strong id="timeDisp">60.0</strong><small>秒</small>
+              </div>
+              <div class="flow-progress" id="flowWrap" hidden>
+                <span class="status-label">进度</span>
+                <strong><span id="flowDone">00</span><small> / 20</small></strong>
+              </div>
+              <span class="arena-level">LV.<strong id="arenaLevel">01</strong></span>
+            </div>
+          </div>
+
+          <div class="timer-track" id="timerTrack" hidden aria-hidden="true"><i id="timerFill"></i></div>
+
+          <div class="stage" id="stage" aria-label="单词下落区域">
+            <div class="stage-bg-text" aria-hidden="true">type!</div>
+            <div class="stage-mini-hud" aria-hidden="true">
+              <span>得分 <strong id="miniScore">0</strong></span>
+              <span>连击 <strong id="miniCombo">0</strong> <em id="miniMult">×1</em></span>
+            </div>
+            <div class="danger-zone" aria-hidden="true"><span>DANGER LINE / 危险线</span></div>
+            <div class="arena-pet" id="arenaPet" aria-hidden="true">
+              <div class="arena-pet-bubble" id="arenaPetBubble">一起上吧！</div>
+              <span class="pet-sprite" data-pet-sprite data-pet-stage="1"></span>
+            </div>
+            <div class="stage-toast" id="stageToast"></div>
+          </div>
+
+          <div class="dock" id="dock">
+            <input class="mobile-input" id="mobileInput" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="输入单词" tabindex="-1">
+            <div class="dock-top">
+              <span class="dock-label"><i class="live-dot" aria-hidden="true"></i> 正在输入</span>
+              <span class="dock-target" id="dockTarget"></span>
+            </div>
+            <div class="type-line" id="typeLine" aria-live="off"></div>
+            <div class="dock-help">
+              <span><kbd>Esc</kbd> 暂停</span>
+              <span><kbd>Backspace</kbd> 退格</span>
+              <button class="mobile-delete" id="mobileDelete" type="button" aria-label="删除一个字符">⌫ 删除</button>
+              <span class="dock-tip">输入正确即可击落</span>
+            </div>
+          </div>
+
+          <div class="arena-overlay" id="arenaOverlay" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sr-only" id="srStatus" aria-live="polite"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
